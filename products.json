@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ijuru-001",
+    "name": "Imigongo Heritage Silk Shirt",
+    "category": "Men",
+    "priceRwf": 45000,
+    "priceUsd": 35,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "Bestseller",
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+    "description": "Hand-tailored breathable silk-cotton blend featuring geometric Imigongo-inspired embroidery along the placket."
+  },
+  {
+    "id": "ijuru-002",
+    "name": "Kigali Sunset Wrap Dress",
+    "category": "Women",
+    "priceRwf": 65000,
+    "priceUsd": 50,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "inStock": true,
+    "badge": "New Arrival",
+    "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80",
+    "description": "Flowing midi wrap dress crafted from woven Rwandan cotton in warm terracotta and gold earth tones."
+  },
+  {
+    "id": "ijuru-003",
+    "name": "Nyanza Royal Linen Suit Set",
+    "category": "Men",
+    "priceRwf": 120000,
+    "priceUsd": 92,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "Limited",
+    "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80",
+    "description": "Structured two-piece relaxed linen ensemble tailored in Kigali for effortless formal elegance."
+  },
+  {
+    "id": "ijuru-004",
+    "name": "Amahoro Woven Kitenge Jacket",
+    "category": "Unisex",
+    "priceRwf": 58000,
+    "priceUsd": 45,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "Artisan Pick",
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+    "description": "Contemporary bomber silhouette lined with heavyweight hand-dyed Kitenge textile."
+  },
+  {
+    "id": "ijuru-005",
+    "name": "Virunga Mist Maxi Skirt",
+    "category": "Women",
+    "priceRwf": 48000,
+    "priceUsd": 37,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "inStock": true,
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80",
+    "description": "High-waisted pleated maxi skirt with deep side pockets and subtle volcanic-stone botanical print."
+  },
+  {
+    "id": "ijuru-006",
+    "name": "Agaseke Hand-Beaded Tote",
+    "category": "Accessories",
+    "priceRwf": 32000,
+    "priceUsd": 25,
+    "sizes": [
+      "One Size"
+    ],
+    "inStock": true,
+    "badge": "Handmade",
+    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
+    "description": "Structured canvas and leather tote accented with traditional Rwandan sisal weaving."
+  },
+  {
+    "id": "ijuru-007",
+    "name": "Kivu Breeze Resort Tunic",
+    "category": "Unisex",
+    "priceRwf": 38000,
+    "priceUsd": 29,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": false,
+    "badge": "Restocking",
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+    "description": "Airy mandarin-collar tunic designed for lakeside evenings and warm Kigali afternoons."
+  },
+  {
+    "id": "ijuru-008",
+    "name": "Ubwiza Gold-Thread Scarf",
+    "category": "Accessories",
+    "priceRwf": 25000,
+    "priceUsd": 19,
+    "sizes": [
+      "One Size"
+    ],
+    "inStock": true,
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=80",
+    "description": "Lightweight hand-loomed scarf woven with metallic gold threads and soft raw silk."
+  }
+]

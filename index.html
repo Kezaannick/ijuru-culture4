@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IJURU Culture | Contemporary Rwandan Fashion & Heritage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            ijuru: {
+              cream: '#FAF7F2',
+              sand: '#EFE9DE',
+              clay: '#B85D3B',
+              gold: '#C59B27',
+              forest: '#1E3A2F',
+              charcoal: '#1C1917'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+    }
+  </style>
+</head>
+<body class="bg-ijuru-cream text-ijuru-charcoal font-sans antialiased selection:bg-ijuru-clay selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-ijuru-forest text-ijuru-cream text-xs tracking-widest uppercase py-2.5 px-4 text-center no-print">
+    Free Same-Day Delivery in Kigali on Orders Over $40 USD (50,000 RWF) &bull; Worldwide DHL Express Available
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-ijuru-cream/95 backdrop-blur-md border-b border-stone-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-ijuru-forest text-ijuru-gold flex items-center justify-center font-serif text-xl font-bold tracking-wider border border-ijuru-gold/40">
+          IC
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-wide text-ijuru-charcoal block leading-none">IJURU CULTURE</span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-ijuru-clay font-semibold">Kigali &bull; Rwanda</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#collection" class="hover:text-ijuru-clay transition">Collection</a>
+        <a href="#collection" onclick="setViewMode('pricelist')" class="hover:text-ijuru-clay transition">Price List</a>
+        <a href="#heritage" class="hover:text-ijuru-clay transition">Our Heritage</a>
+        <a href="#contact" class="hover:text-ijuru-clay transition">Atelier</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="currencyToggle" onclick="toggleCurrency()" class="px-3 py-1.5 rounded-full border border-stone-300 text-xs font-semibold hover:border-ijuru-forest transition">
+          USD ($)
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-ijuru-charcoal text-white px-4 py-2.5 rounded-full text-sm font-medium hover:bg-ijuru-forest transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cartCount" class="bg-ijuru-gold text-ijuru-charcoal text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-ijuru-forest text-ijuru-cream no-print">
+    <div class="absolute inset-0 opacity-30">
+      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1800&q=80" alt="IJURU Culture Textile" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ijuru-forest via-ijuru-forest/85 to-transparent"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+      <div class="max-w-2xl">
+        <p class="text-ijuru-gold uppercase tracking-[0.28em] text-xs font-semibold mb-4">Handcrafted in the Land of a Thousand Hills</p>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] mb-6">
+          Where Rwandan Heritage Meets Modern Silhouette.
+        </h1>
+        <p class="text-stone-200 text-lg leading-relaxed mb-8 max-w-xl">
+          Timeless garments woven with organic cotton, hand-dyed Kitenge, and Imigongo artistry—tailored in Kigali for everyday distinction.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#collection" onclick="setViewMode('grid')" class="bg-ijuru-gold text-ijuru-charcoal font-semibold px-7 py-3.5 rounded-full hover:bg-amber-400 transition">
+            Explore Collection
+          </a>
+          <a href="#collection" onclick="setViewMode('pricelist')" class="border border-ijuru-cream/40 text-ijuru-cream font-medium px-7 py-3.5 rounded-full hover:bg-white/10 transition">
+            View Official Price List
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog & Price List Section -->
+  <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-ijuru-clay uppercase tracking-[0.22em] text-xs font-bold">Curated Wardrobe</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold mt-1">Catalog & Price List</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 no-print">
+        <div class="inline-flex rounded-full bg-ijuru-sand p-1 border border-stone-200">
+          <button id="btnGrid" onclick="setViewMode('grid')" class="px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-charcoal text-white transition">
+            Lookbook Grid
+          </button>
+          <button id="btnPriceList" onclick="setViewMode('pricelist')" class="px-4 py-2 rounded-full text-xs font-semibold text-ijuru-charcoal hover:text-ijuru-clay transition">
+            Official Price List
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-10 no-print">
+      <div id="categoryTabs" class="flex flex-wrap gap-2">
+        <button onclick="filterCategory('All')" class="cat-btn active px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-forest text-white">All Pieces</button>
+        <button onclick="filterCategory('Men')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-sand text-ijuru-charcoal hover:bg-stone-200">Men</button>
+        <button onclick="filterCategory('Women')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-sand text-ijuru-charcoal hover:bg-stone-200">Women</button>
+        <button onclick="filterCategory('Unisex')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-sand text-ijuru-charcoal hover:bg-stone-200">Unisex</button>
+        <button onclick="filterCategory('Accessories')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-sand text-ijuru-charcoal hover:bg-stone-200">Accessories</button>
+      </div>
+
+      <div class="relative w-full sm:w-72">
+        <input id="searchInput" type="text" oninput="renderStore()" placeholder="Search garments, fabrics..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm focus:outline-none focus:border-ijuru-forest" />
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+    </div>
+
+    <!-- Lookbook Grid View -->
+    <div id="gridView" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+
+    <!-- Official Price List Table View -->
+    <div id="priceListView" class="hidden bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+      <div class="p-6 bg-ijuru-sand/60 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-ijuru-charcoal">IJURU Culture — Official Price Sheet</h3>
+          <p class="text-xs text-stone-600 mt-0.5">All prices include Kigali atelier tailoring. Bulk & boutique wholesale inquiries welcome.</p>
+        </div>
+        <button onclick="window.print()" class="no-print inline-flex items-center gap-2 bg-ijuru-forest text-white text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-ijuru-charcoal transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print / Save PDF Price List
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-stone-200 text-[11px] uppercase tracking-wider text-stone-500 bg-stone-50">
+              <th class="py-3.5 px-5">Code</th>
+              <th class="py-3.5 px-5">Garment / Item</th>
+              <th class="py-3.5 px-5">Category</th>
+              <th class="py-3.5 px-5">Sizes</th>
+              <th class="py-3.5 px-5">Price (USD)</th>
+              <th class="py-3.5 px-5">Approx. (RWF)</th>
+              <th class="py-3.5 px-5">Status</th>
+              <th class="py-3.5 px-5 text-right no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="priceListBody" class="divide-y divide-stone-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Story Section -->
+  <section id="heritage" class="bg-ijuru-sand/70 border-y border-stone-200/80 py-20 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1000&q=80" alt="Rwandan Artisan Craft" class="rounded-2xl shadow-md object-cover h-96 w-full" />
+      </div>
+      <div>
+        <span class="text-ijuru-clay uppercase tracking-[0.22em] text-xs font-bold">Our Story</span>
+        <h2 class="font-serif text-4xl font-semibold mt-2 mb-5">Rooted in Culture, Tailored for Tomorrow.</h2>
+        <p class="text-stone-700 leading-relaxed mb-4">
+          "Ijuru" means sky in Kinyarwanda—reflecting boundless creativity anchored in Rwandan craftsmanship. Every piece is cut and sewn in our Kigali studio in partnership with local weavers and textile artisans.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-300/70">
+          <div>
+            <span class="font-serif text-3xl font-bold text-ijuru-forest block">100%</span>
+            <span class="text-xs text-stone-600">Locally Tailored</span>
+          </div>
+          <div>
+            <span class="font-serif text-3xl font-bold text-ijuru-forest block">24h</span>
+            <span class="text-xs text-stone-600">Kigali Dispatch</span>
+          </div>
+          <div>
+            <span class="font-serif text-3xl font-bold text-ijuru-forest block">Ethical</span>
+            <span class="text-xs text-stone-600">Artisan Wages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-ijuru-charcoal text-stone-300 py-14 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-white tracking-wide">IJURU CULTURE</h3>
+        <p class="text-sm text-stone-400 mt-1">KN 4 Ave, Kiyovu, Kigali, Rwanda &bull; Open Mon–Sat, 9 AM – 7 PM</p>
+        <p class="text-xs text-stone-500 mt-3">&copy; 2026 IJURU Culture. All rights reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button onclick="openAdminModal()" class="text-xs border border-stone-600 hover:border-ijuru-gold text-stone-300 hover:text-ijuru-gold px-4 py-2.5 rounded-full transition">
+          Admin: Add & Manage Products
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="toggleCart(false)"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-ijuru-cream shadow-2xl flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+          <h3 class="font-serif text-2xl font-bold">Your Shopping Bag</h3>
+          <button onclick="toggleCart(false)" class="p-2 text-stone-500 hover:text-black">&times;</button>
+        </div>
+        <div id="cartItems" class="divide-y divide-stone-200 max-h-[60vh] overflow-y-auto my-4"></div>
+      </div>
+      <div class="border-t border-stone-200 pt-4">
+        <div class="flex justify-between font-semibold text-lg mb-4">
+          <span>Estimated Total</span>
+          <span id="cartTotal">$0 USD</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full bg-ijuru-forest text-white font-semibold py-3.5 rounded-full hover:bg-emerald-900 transition flex items-center justify-center gap-2">
+          Order via WhatsApp (Kigali / Global)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin No-Token Product Manager Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-xs p-4">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="bg-ijuru-forest text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold">IJURU Catalog Manager (No Token Needed)</h3>
+          <p class="text-xs text-stone-300">Add items one by one, edit USD prices & stock, then export or paste directly into <code class="bg-black/30 px-1.5 py-0.5 rounded">products.json</code>.</p>
+        </div>
+        <button onclick="closeAdminModal()" class="text-2xl leading-none hover:text-ijuru-gold">&times;</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinGate" class="p-8 text-center">
+        <p class="text-sm text-stone-600 mb-4">Enter Store Admin PIN (Default: <strong>1234</strong>)</p>
+        <div class="flex justify-center gap-2 max-w-xs mx-auto">
+          <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" class="border border-stone-300 rounded-lg px-4 py-2 text-center w-32 focus:outline-none focus:border-ijuru-forest" />
+          <button onclick="unlockAdmin()" class="bg-ijuru-forest text-white px-5 py-2 rounded-lg text-sm font-semibold">Unlock</button>
+        </div>
+      </div>
+
+      <!-- Admin Workspace -->
+      <div id="adminWorkspace" class="hidden p-6 space-y-6">
+
+        <!-- Export & Quick-Publish Bar (Zero Tokens Required) -->
+        <div class="bg-ijuru-sand/80 p-4 rounded-xl border border-stone-300 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-stone-700">
+              <strong>Catalog Items:</strong> <span id="adminItemCount" class="font-bold">0</span> &bull; No token or API setup needed. Download or copy <code class="font-mono bg-white px-1 rounded">products.json</code> and paste into GitHub.
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="downloadProductsJson()" class="bg-ijuru-forest text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-ijuru-charcoal transition">
+                Download products.json
+              </button>
+              <button type="button" onclick="copyProductsJson()" id="copyJsonBtn" class="bg-ijuru-clay text-white text-xs font-semibold px-4 py-2 rounded-lg hover:opacity-95 transition">
+                Copy JSON for GitHub
+              </button>
+              <button type="button" onclick="resetDatabase()" class="border border-stone-300 bg-white text-stone-700 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-stone-100">
+                Reset Defaults
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional External JSON Feed URL (No Token) -->
+          <div class="pt-2 border-t border-stone-300/80 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+            <input id="feedUrlInput" oninput="saveFeedUrl(this.value)" placeholder="Optional: Public JSON Feed URL (no token needed, e.g. https://.../products.json)" class="flex-1 border border-stone-300 rounded-lg px-3 py-1.5 text-xs bg-white" />
+            <button type="button" onclick="reloadFromFeed()" class="border border-stone-300 bg-white text-stone-800 text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-stone-100 whitespace-nowrap">
+              Load Feed Now
+            </button>
+          </div>
+          <p id="feedStatusMsg" class="text-[11px] text-stone-600"></p>
+        </div>
+
+        <!-- Add Single Clothing Item Form -->
+        <form id="singleProductForm" onsubmit="addNewProduct(event)" class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm uppercase tracking-wider text-ijuru-forest">Add Single Clothing Item</h4>
+            <span id="uploadToast" class="text-xs font-semibold text-emerald-700 hidden">Added to catalog!</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+            <!-- Photo Picker & Live Preview -->
+            <div class="space-y-2.5">
+              <div class="aspect-[4/5] w-full rounded-xl bg-white border border-stone-200 overflow-hidden flex items-center justify-center">
+                <img id="photoPreview" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Preview" class="w-full h-full object-cover" />
+              </div>
+              <label class="block">
+                <span class="block text-[11px] font-semibold text-stone-700 mb-1">Preview Photo from Laptop:</span>
+                <input id="pFile" type="file" accept="image/*" onchange="handlePhotoFile(this)" class="block w-full text-xs text-stone-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-ijuru-forest file:text-white hover:file:bg-ijuru-charcoal cursor-pointer" />
+              </label>
+              <input id="pImage" oninput="updatePhotoPreviewFromUrl(this.value)" placeholder="GitHub filename (e.g. shirt1.jpg) or URL" class="w-full border border-stone-300 rounded-lg px-3 py-1.5 text-xs bg-white" />
+              <p class="text-[11px] text-stone-500">Upload your photo to your GitHub repo first, then enter its filename (such as <code class="bg-white px-1 rounded">shirt1.jpg</code>) here.</p>
+            </div>
+
+            <!-- Item Details -->
+            <div class="md:col-span-2 space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Garment Name *</label>
+                <input id="pName" required placeholder="e.g. Kigali Heritage Silk Shirt" class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-sm bg-white focus:outline-none focus:border-ijuru-forest" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Category</label>
+                  <select id="pCategory" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
+                    <option value="Men">Men</option>
+                    <option value="Women">Women</option>
+                    <option value="Unisex">Unisex</option>
+                    <option value="Accessories">Accessories</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Price (USD $) *</label>
+                  <input id="pPriceUsd" required type="number" min="1" step="1" placeholder="45" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Tag / Badge</label>
+                  <input id="pBadge" placeholder="New Arrival" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Available Sizes</label>
+                <div class="flex flex-wrap gap-2" id="sizeButtons">
+                  <button type="button" data-size="XS" onclick="toggleSizeBtn(this)" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 bg-white text-stone-700">XS</button>
+                  <button type="button" data-size="S" onclick="toggleSizeBtn(this)" class="size-chip selected px-3 py-1 rounded-full text-xs font-semibold border border-ijuru-forest bg-ijuru-forest text-white">S</button>
+                  <button type="button" data-size="M" onclick="toggleSizeBtn(this)" class="size-chip selected px-3 py-1 rounded-full text-xs font-semibold border border-ijuru-forest bg-ijuru-forest text-white">M</button>
+                  <button type="button" data-size="L" onclick="toggleSizeBtn(this)" class="size-chip selected px-3 py-1 rounded-full text-xs font-semibold border border-ijuru-forest bg-ijuru-forest text-white">L</button>
+                  <button type="button" data-size="XL" onclick="toggleSizeBtn(this)" class="size-chip selected px-3 py-1 rounded-full text-xs font-semibold border border-ijuru-forest bg-ijuru-forest text-white">XL</button>
+                  <button type="button" data-size="One Size" onclick="toggleSizeBtn(this)" class="size-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 bg-white text-stone-700">One Size</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Fabric & Fit Description</label>
+                <textarea id="pDesc" rows="2" placeholder="Describe fabric, weave, or occasion..." class="w-full border border-stone-300 rounded-lg px-3.5 py-2 text-sm bg-white"></textarea>
+              </div>
+
+              <div class="pt-1 flex flex-wrap gap-3">
+                <button type="submit" class="bg-ijuru-clay text-white font-semibold rounded-lg px-5 py-2.5 text-sm hover:opacity-95 transition">
+                  Save & Add Next Item
+                </button>
+                <button type="button" onclick="clearSingleForm()" class="border border-stone-300 bg-white text-stone-700 font-medium rounded-lg px-4 py-2.5 text-sm hover:bg-stone-100">
+                  Clear Fields
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Current Database Table -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-stone-600 mb-2">Current Catalog Items (Live USD Price & Stock Editor)</h4>
+          <div class="overflow-x-auto max-h-64 border border-stone-200 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-stone-100 text-stone-600 uppercase">
+                <tr>
+                  <th class="p-3">Photo</th>
+                  <th class="p-3">Item</th>
+                  <th class="p-3">Category</th>
+                  <th class="p-3">Price (USD $)</th>
+                  <th class="p-3">Stock</th>
+                  <th class="p-3 text-right">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-stone-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+  {
+    "id": "ijuru-001",
+    "name": "Imigongo Heritage Silk Shirt",
+    "category": "Men",
+    "priceRwf": 45000,
+    "priceUsd": 35,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "Bestseller",
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+    "description": "Hand-tailored breathable silk-cotton blend featuring geometric Imigongo-inspired embroidery along the placket."
+  },
+  {
+    "id": "ijuru-002",
+    "name": "Kigali Sunset Wrap Dress",
+    "category": "Women",
+    "priceRwf": 65000,
+    "priceUsd": 50,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "inStock": true,
+    "badge": "New Arrival",
+    "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80",
+    "description": "Flowing midi wrap dress crafted from woven Rwandan cotton in warm terracotta and gold earth tones."
+  },
+  {
+    "id": "ijuru-003",
+    "name": "Nyanza Royal Linen Suit Set",
+    "category": "Men",
+    "priceRwf": 120000,
+    "priceUsd": 92,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "Limited",
+    "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80",
+    "description": "Structured two-piece relaxed linen ensemble tailored in Kigali for effortless formal elegance."
+  },
+  {
+    "id": "ijuru-004",
+    "name": "Amahoro Woven Kitenge Jacket",
+    "category": "Unisex",
+    "priceRwf": 58000,
+    "priceUsd": 45,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "Artisan Pick",
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+    "description": "Contemporary bomber silhouette lined with heavyweight hand-dyed Kitenge textile."
+  },
+  {
+    "id": "ijuru-005",
+    "name": "Virunga Mist Maxi Skirt",
+    "category": "Women",
+    "priceRwf": 48000,
+    "priceUsd": 37,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "inStock": true,
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80",
+    "description": "High-waisted pleated maxi skirt with deep side pockets and subtle volcanic-stone botanical print."
+  },
+  {
+    "id": "ijuru-006",
+    "name": "Agaseke Hand-Beaded Tote",
+    "category": "Accessories",
+    "priceRwf": 32000,
+    "priceUsd": 25,
+    "sizes": [
+      "One Size"
+    ],
+    "inStock": true,
+    "badge": "Handmade",
+    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
+    "description": "Structured canvas and leather tote accented with traditional Rwandan sisal weaving."
+  },
+  {
+    "id": "ijuru-007",
+    "name": "Kivu Breeze Resort Tunic",
+    "category": "Unisex",
+    "priceRwf": 38000,
+    "priceUsd": 29,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": false,
+    "badge": "Restocking",
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+    "description": "Airy mandarin-collar tunic designed for lakeside evenings and warm Kigali afternoons."
+  },
+  {
+    "id": "ijuru-008",
+    "name": "Ubwiza Gold-Thread Scarf",
+    "category": "Accessories",
+    "priceRwf": 25000,
+    "priceUsd": 19,
+    "sizes": [
+      "One Size"
+    ],
+    "inStock": true,
+    "badge": "",
+    "image": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=80",
+    "description": "Lightweight hand-loomed scarf woven with metallic gold threads and soft raw silk."
+  }
+];
+    const WHATSAPP_NUMBER = "250780000000";
+    const RWF_TO_USD_RATE = 1300;
+    const DEFAULT_PREVIEW_IMG = "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80";
+
+    let products = [];
+    let cart = JSON.parse(localStorage.getItem("ijuru_cart") || "[]");
+    let currency = "USD";
+    let activeCategory = "All";
+    let viewMode = "grid";
+    let uploadedDataUrl = "";
+
+    function getFeedUrl() {
+      return (localStorage.getItem("ijuru_feed_url") || "").trim();
+    }
+
+    function saveFeedUrl(val) {
+      localStorage.setItem("ijuru_feed_url", val.trim());
+    }
+
+    async function fetchCatalogFromUrl(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      const response = await fetch(url + sep + "v=" + Date.now());
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      if (!Array.isArray(data) || data.length === 0) throw new Error("Empty or invalid product array");
+      return data;
+    }
+
+    async function initDatabase() {
+      const customFeed = getFeedUrl();
+      if (customFeed) {
+        try {
+          products = await fetchCatalogFromUrl(customFeed);
+          localStorage.setItem("ijuru_products", JSON.stringify(products));
+          renderStore();
+          return;
+        } catch (err) {
+          console.log("Custom feed fallback:", err.message);
+        }
+      }
+
+      try {
+        products = await fetchCatalogFromUrl("./products.json");
+        localStorage.setItem("ijuru_products", JSON.stringify(products));
+        renderStore();
+        return;
+      } catch (err) {
+        console.log("Using local/default catalog database.");
+      }
+
+      const saved = localStorage.getItem("ijuru_products");
+      products = saved ? JSON.parse(saved) : [...DEFAULT_PRODUCTS];
+      renderStore();
+    }
+
+    async function reloadFromFeed() {
+      const statusEl = document.getElementById("feedStatusMsg");
+      const url = getFeedUrl();
+      if (!url) {
+        statusEl.textContent = "Enter a public JSON URL above or leave blank to use ./products.json.";
+        return;
+      }
+      statusEl.textContent = "Loading catalog feed...";
+      try {
+        products = await fetchCatalogFromUrl(url);
+        localStorage.setItem("ijuru_products", JSON.stringify(products));
+        renderAdminTable();
+        renderStore();
+        statusEl.textContent = "Loaded " + products.length + " items from feed.";
+      } catch (err) {
+        statusEl.textContent = "Could not load feed: " + err.message;
+      }
+    }
+
+    function getUsdPrice(itemOrRwf) {
+      if (typeof itemOrRwf === "object" && itemOrRwf !== null && itemOrRwf.priceUsd) {
+        return Number(itemOrRwf.priceUsd);
+      }
+      const rwf = typeof itemOrRwf === "object" && itemOrRwf !== null ? Number(itemOrRwf.priceRwf || 0) : Number(itemOrRwf || 0);
+      return Math.max(1, Math.round(rwf / RWF_TO_USD_RATE));
+    }
+
+    function formatPrice(itemOrRwf) {
+      const usd = getUsdPrice(itemOrRwf);
+      const rwf = typeof itemOrRwf === "object" && itemOrRwf !== null ? Number(itemOrRwf.priceRwf || usd * RWF_TO_USD_RATE) : Number(itemOrRwf || usd * RWF_TO_USD_RATE);
+      if (currency === "USD") {
+        return "$" + new Intl.NumberFormat("en-US").format(usd) + " USD";
+      }
+      return new Intl.NumberFormat("en-US").format(rwf) + " RWF";
+    }
+
+    function toggleCurrency() {
+      currency = currency === "RWF" ? "USD" : "RWF";
+      document.getElementById("currencyToggle").textContent = currency === "USD" ? "USD ($)" : "RWF";
+      renderStore();
+      renderCart();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const gridEl = document.getElementById("gridView");
+      const listEl = document.getElementById("priceListView");
+      const btnGrid = document.getElementById("btnGrid");
+      const btnList = document.getElementById("btnPriceList");
+
+      if (mode === "grid") {
+        gridEl.classList.remove("hidden");
+        listEl.classList.add("hidden");
+        btnGrid.className = "px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-charcoal text-white transition";
+        btnList.className = "px-4 py-2 rounded-full text-xs font-semibold text-ijuru-charcoal hover:text-ijuru-clay transition";
+      } else {
+        gridEl.classList.add("hidden");
+        listEl.classList.remove("hidden");
+        btnList.className = "px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-charcoal text-white transition";
+        btnGrid.className = "px-4 py-2 rounded-full text-xs font-semibold text-ijuru-charcoal hover:text-ijuru-clay transition";
+      }
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const isMatch = btn.textContent.includes(cat) || (cat === "All" && btn.textContent.includes("All"));
+        btn.className = isMatch
+          ? "cat-btn active px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-forest text-white"
+          : "cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-ijuru-sand text-ijuru-charcoal hover:bg-stone-200";
+      });
+      renderStore();
+    }
+
+    function getFilteredProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      return products.filter(p => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch = !query || p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+    }
+
+    function renderStore() {
+      const filtered = getFilteredProducts();
+      const grid = document.getElementById("gridView");
+      const tbody = document.getElementById("priceListBody");
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="group bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-xs hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/5] bg-stone-100 overflow-hidden">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              ${p.badge ? `<span class="absolute top-3 left-3 bg-ijuru-charcoal/90 text-ijuru-gold text-[10px] uppercase tracking-wider font-bold px-3 py-1 rounded-full">${p.badge}</span>` : ""}
+              ${!p.inStock ? `<div class="absolute inset-0 bg-black/45 flex items-center justify-center"><span class="bg-white text-ijuru-charcoal text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Sold Out</span></div>` : ""}
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span>${p.category}</span>
+                <span>${p.sizes.join(" · ")}</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-ijuru-charcoal leading-snug">${p.name}</h3>
+              <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">${p.description}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-stone-100">
+            <span class="font-bold text-ijuru-forest">${formatPrice(p)}</span>
+            <button onclick="addToCart('${p.id}')" ${!p.inStock ? "disabled" : ""} class="px-4 py-2 rounded-full text-xs font-semibold ${p.inStock ? "bg-ijuru-charcoal text-white hover:bg-ijuru-clay" : "bg-stone-200 text-stone-400 cursor-not-allowed"} transition">
+              ${p.inStock ? "+ Add" : "Unavailable"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="hover:bg-ijuru-cream/60 transition">
+          <td class="py-3.5 px-5 font-mono text-xs text-stone-500 uppercase">${p.id}</td>
+          <td class="py-3.5 px-5 font-semibold text-ijuru-charcoal">${p.name}</td>
+          <td class="py-3.5 px-5 text-stone-600">${p.category}</td>
+          <td class="py-3.5 px-5 text-xs text-stone-500">${p.sizes.join(", ")}</td>
+          <td class="py-3.5 px-5 font-bold text-ijuru-forest">$${new Intl.NumberFormat("en-US").format(getUsdPrice(p))} USD</td>
+          <td class="py-3.5 px-5 text-stone-600">${new Intl.NumberFormat("en-US").format(p.priceRwf)} RWF</td>
+          <td class="py-3.5 px-5">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${p.inStock ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+              ${p.inStock ? "In Stock" : "Sold Out"}
+            </span>
+          </td>
+          <td class="py-3.5 px-5 text-right no-print">
+            <button onclick="addToCart('${p.id}')" ${!p.inStock ? "disabled" : ""} class="text-xs font-semibold px-3 py-1.5 rounded-full ${p.inStock ? "bg-ijuru-charcoal text-white hover:bg-ijuru-clay" : "bg-stone-200 text-stone-400"}">
+              Add
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item || !item.inStock) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, priceRwf: item.priceRwf, priceUsd: getUsdPrice(item), qty: 1 });
+      }
+      localStorage.setItem("ijuru_cart", JSON.stringify(cart));
+      renderCart();
+      toggleCart(true);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      localStorage.setItem("ijuru_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const countEl = document.getElementById("cartCount");
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalRwf = cart.reduce((sum, item) => sum + item.priceRwf * item.qty, 0);
+      const totalUsd = cart.reduce((sum, item) => sum + getUsdPrice(item) * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = currency === "USD" ? ("$" + new Intl.NumberFormat("en-US").format(totalUsd) + " USD") : (new Intl.NumberFormat("en-US").format(totalRwf) + " RWF");
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p class="text-sm text-stone-500 py-10 text-center">Your bag is currently empty.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(c => `
+        <div class="py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-semibold text-sm">${c.name}</h4>
+            <span class="text-xs text-stone-500">${currency === "USD" ? ("$" + new Intl.NumberFormat("en-US").format(getUsdPrice(c)) + " USD") : (new Intl.NumberFormat("en-US").format(c.priceRwf) + " RWF")} each</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateQty('${c.id}', -1)" class="w-7 h-7 rounded-full border border-stone-300 text-sm">-</button>
+            <span class="text-sm font-semibold w-5 text-center">${c.qty}</span>
+            <button onclick="updateQty('${c.id}', 1)" class="w-7 h-7 rounded-full border border-stone-300 text-sm">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(show) {
+      document.getElementById("cartDrawer").classList.toggle("hidden", !show);
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return;
+      const lines = cart.map(c => {
+        const lineUsd = getUsdPrice(c) * c.qty;
+        const lineRwf = c.priceRwf * c.qty;
+        return `• ${c.qty}x ${c.name} ($${new Intl.NumberFormat("en-US").format(lineUsd)} USD / ${new Intl.NumberFormat("en-US").format(lineRwf)} RWF)`;
+      });
+      const totalUsd = cart.reduce((sum, c) => sum + getUsdPrice(c) * c.qty, 0);
+      const totalRwf = cart.reduce((sum, c) => sum + c.priceRwf * c.qty, 0);
+      const msg = `Muraho IJURU Culture! I would like to place an order:%0A%0A${lines.join("%0A")}%0A%0ATotal: $${new Intl.NumberFormat("en-US").format(totalUsd)} USD (${new Intl.NumberFormat("en-US").format(totalRwf)} RWF)`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    // Admin Functions (No Token)
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+    }
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value;
+      if (pin === "1234") {
+        document.getElementById("adminPinGate").classList.add("hidden");
+        document.getElementById("adminWorkspace").classList.remove("hidden");
+        document.getElementById("feedUrlInput").value = getFeedUrl();
+        renderAdminTable();
+      } else {
+        alert("Incorrect PIN. Default is 1234.");
+      }
+    }
+
+    function toggleSizeBtn(btn) {
+      btn.classList.toggle("selected");
+      const active = btn.classList.contains("selected");
+      btn.className = active
+        ? "size-chip selected px-3 py-1 rounded-full text-xs font-semibold border border-ijuru-forest bg-ijuru-forest text-white"
+        : "size-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 bg-white text-stone-700";
+    }
+
+    function getSelectedSizes() {
+      const sizes = Array.from(document.querySelectorAll(".size-chip.selected")).map(b => b.dataset.size);
+      return sizes.length ? sizes : ["M", "L"];
+    }
+
+    function handlePhotoFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedDataUrl = e.target.result;
+        document.getElementById("photoPreview").src = uploadedDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePhotoPreviewFromUrl(val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        document.getElementById("photoPreview").src = trimmed;
+      } else if (uploadedDataUrl) {
+        document.getElementById("photoPreview").src = uploadedDataUrl;
+      } else {
+        document.getElementById("photoPreview").src = DEFAULT_PREVIEW_IMG;
+      }
+    }
+
+    function clearSingleForm() {
+      document.getElementById("singleProductForm").reset();
+      uploadedDataUrl = "";
+      document.getElementById("photoPreview").src = DEFAULT_PREVIEW_IMG;
+      document.querySelectorAll(".size-chip").forEach(btn => {
+        const def = ["S", "M", "L", "XL"].includes(btn.dataset.size);
+        btn.classList.toggle("selected", def);
+        btn.className = def
+          ? "size-chip selected px-3 py-1 rounded-full text-xs font-semibold border border-ijuru-forest bg-ijuru-forest text-white"
+          : "size-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 bg-white text-stone-700";
+      });
+    }
+
+    function renderAdminTable() {
+      document.getElementById("adminItemCount").textContent = products.length;
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = products.map((p, idx) => `
+        <tr>
+          <td class="p-2.5"><img src="${p.image}" alt="${p.name}" class="w-10 h-12 object-cover rounded border border-stone-200" /></td>
+          <td class="p-2.5 font-semibold">${p.name}</td>
+          <td class="p-2.5">${p.category}</td>
+          <td class="p-2.5">
+            <div class="flex items-center gap-1">
+              <span class="text-stone-500">$</span>
+              <input type="number" min="1" step="1" value="${getUsdPrice(p)}" onchange="updatePrice(${idx}, this.value)" class="w-20 border border-stone-300 rounded px-2 py-1" />
+            </div>
+          </td>
+          <td class="p-2.5">
+            <button onclick="toggleStock(${idx})" class="px-2.5 py-1 rounded text-[11px] font-semibold ${p.inStock ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+              ${p.inStock ? "In Stock" : "Sold Out"}
+            </button>
+          </td>
+          <td class="p-2.5 text-right">
+            <button onclick="deleteProduct(${idx})" class="text-rose-600 hover:underline font-semibold">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updatePrice(idx, val) {
+      const usd = Math.max(1, Number(val) || 1);
+      products[idx].priceUsd = usd;
+      products[idx].priceRwf = usd * RWF_TO_USD_RATE;
+      saveAndRefresh();
+    }
+
+    function toggleStock(idx) {
+      products[idx].inStock = !products[idx].inStock;
+      saveAndRefresh();
+    }
+
+    function deleteProduct(idx) {
+      products.splice(idx, 1);
+      saveAndRefresh();
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const priceUsd = Math.max(1, Number(document.getElementById("pPriceUsd").value));
+      const priceRwf = priceUsd * RWF_TO_USD_RATE;
+      const urlInput = document.getElementById("pImage").value.trim();
+      const finalImage = urlInput || uploadedDataUrl || DEFAULT_PREVIEW_IMG;
+
+      const nextNum = products.length + 1;
+      const newProd = {
+        id: "ijuru-" + String(nextNum).padStart(3, "0"),
+        name: document.getElementById("pName").value.trim(),
+        category: document.getElementById("pCategory").value,
+        priceRwf: priceRwf,
+        priceUsd: priceUsd,
+        sizes: getSelectedSizes(),
+        inStock: true,
+        badge: document.getElementById("pBadge").value.trim() || "New",
+        image: finalImage,
+        description: document.getElementById("pDesc").value.trim() || "Handcrafted in Kigali by IJURU Culture."
+      };
+
+      products.unshift(newProd);
+      clearSingleForm();
+      saveAndRefresh();
+
+      const toast = document.getElementById("uploadToast");
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    function saveAndRefresh() {
+      localStorage.setItem("ijuru_products", JSON.stringify(products));
+      renderAdminTable();
+      renderStore();
+    }
+
+    function resetDatabase() {
+      localStorage.removeItem("ijuru_products");
+      products = [...DEFAULT_PRODUCTS];
+      renderAdminTable();
+      renderStore();
+    }
+
+    function downloadProductsJson() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyProductsJson() {
+      navigator.clipboard.writeText(JSON.stringify(products, null, 2)).then(() => {
+        const btn = document.getElementById("copyJsonBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy JSON for GitHub"), 2000);
+      });
+    }
+
+    initDatabase();
+  </script>
+</body>
+</html>
