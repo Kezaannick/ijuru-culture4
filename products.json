@@ -1,10 +1,10 @@
 [
   {
-    "id": "ijuru-011",
-    "name": "tresor",
-    "category": "Men",
-    "priceRwf": 130000000000000000000,
-    "priceUsd": 100000000000000000,
+    "id": "ijuru-010",
+    "name": "fr",
+    "category": "Women",
+    "priceRwf": 28600,
+    "priceUsd": 22,
     "sizes": [
       "S",
       "M",
@@ -12,8 +12,8 @@
       "XL"
     ],
     "inStock": true,
-    "badge": "New Arrival",
-    "image": "IMG_1279.JPG",
+    "badge": "New",
+    "image": "IMG_8497.JPG",
     "description": "Handcrafted in Kigali by IJURU Culture."
   },
   {
@@ -116,6 +116,20 @@
     "badge": "",
     "image": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80",
     "description": "High-waisted pleated maxi skirt with deep side pockets and subtle volcanic-stone botanical print."
+  },
+  {
+    "id": "ijuru-006",
+    "name": "Agaseke Hand-Beaded Tote",
+    "category": "Accessories",
+    "priceRwf": 32000,
+    "priceUsd": 25,
+    "sizes": [
+      "One Size"
+    ],
+    "inStock": true,
+    "badge": "Handmade",
+    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
+    "description": "Structured canvas and leather tote accented with traditional Rwandan sisal weaving."
   },
   {
     "id": "ijuru-007",
