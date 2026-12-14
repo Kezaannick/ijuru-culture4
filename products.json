@@ -1,5 +1,20 @@
 [
   {
+    "id": "ijuru-011",
+    "name": "tt",
+    "category": "Women",
+    "priceRwf": 42900,
+    "priceUsd": 33,
+    "sizes": [
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "New Arrival",
+    "image": "IMG_1279.JPG",
+    "description": "Handcrafted in Kigali by IJURU Culture."
+  },
+  {
     "id": "ijuru-010",
     "name": "fr",
     "category": "Women",
