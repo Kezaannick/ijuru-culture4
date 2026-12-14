@@ -1,5 +1,39 @@
 [
   {
+    "id": "ijuru-014",
+    "name": "top",
+    "category": "Women",
+    "priceRwf": 42900,
+    "priceUsd": 33,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "New",
+    "image": "top.jpeg",
+    "description": "Handcrafted in Kigali by IJURU Culture."
+  },
+  {
+    "id": "ijuru-013",
+    "name": "pants",
+    "category": "Women",
+    "priceRwf": 42900,
+    "priceUsd": 33,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "inStock": true,
+    "badge": "New Arrival",
+    "image": "bomba.jpeg",
+    "description": "Handcrafted in Kigali by IJURU Culture."
+  },
+  {
     "id": "ijuru-012",
     "name": "jhk",
     "category": "Women",
